@@ -102,7 +102,7 @@ class parameter_tuning():
             estimator = RandomForestClassifier()         
             
         elif model == 'xgboost':
-            estimator = XGBClassifier(loss_function='Logloss', random_seed=seed)
+            estimator = XGBClassifier(random_state=seed)
             
         elif model == 'catboost':
             estimator = CatBoostClassifier(loss_function='Logloss', random_seed=seed)
@@ -110,7 +110,7 @@ class parameter_tuning():
         strat_kfold = StratifiedKFold(n_splits = 4, shuffle = True, random_state = seed)
         scoring = make_scorer(recall_score)
         random_search = RandomizedSearchCV(estimator=estimator, param_distributions=random_grid,
-                                           n_iter=100, cv=strat_kfold.split(x, y), verbose=0, random_state=seed,
+                                           n_iter=100, cv=strat_kfold, verbose=0, random_state=seed,
                                            n_jobs=-1, scoring = scoring)
         random_search.fit(x, y)
         return(random_search.best_params_)
@@ -132,7 +132,7 @@ class parameter_tuning():
        
         strat_kfold = StratifiedKFold(n_splits = 4, shuffle = True, random_state = seed)
         scoring = make_scorer(recall_score)
-        grid_search = GridSearchCV(estimator=estimator, param_grid=random_grid, cv=strat_kfold.split(x, y),
+        grid_search = GridSearchCV(estimator=estimator, param_grid=random_grid, cv=strat_kfold,
                                    verbose=3, n_jobs=-1, scoring = scoring)
         grid_search.fit(x, y)
         return(grid_search.best_params_)

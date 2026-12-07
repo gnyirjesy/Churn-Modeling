@@ -33,14 +33,14 @@ Then, the CatBoost, XGBoost, and Random Forest Models are created and improved t
 * Python 3.7
 
 ## Setup
-Use requirements.txt file to install required packages, or install packages and versions listed below:
+Requires Python 3.10–3.13 (catboost does not yet support newer versions). Create a virtual environment and install the requirements:
 
-* pandas==1.4.2
-* numpy==1.22.3
-* catboost==1.1
-* matplotlib==3.6.1
-* scikit_learn==1.0.2
-* xgboost==1.6.2
+```
+python3.13 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+On macOS, XGBoost also needs the OpenMP runtime: `brew install libomp`.
 
 Data can be found on [Kaggle](https://www.kaggle.com/blastchar/telco-customer-churn)
 
